@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cricket Score App</title>
+
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #ffffff;
+    }
+
+    .container {
+      background-color: #2c2c2c; 
+      padding: 40px;
+      width: 350px;
+      text-align: center;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #ffffff;
+    }
+
+    .score-text p {
+      font-size: 20px;
+      margin: 8px 0;
+      color: #e5e5e5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    button {
+      padding: 10px 0;
+      font-size: 16px;
+      border: 1px solid #666;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      background-color: #3a3a3a;
+      color: #ffffff;
+    }
+
+    button:hover {
+      background-color: #555555;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+function CricketScore() {
+  const [score, setScore] = useState(0);
+  const [wicket, setWicket] = useState(0);
+  const [balls, setBalls] = useState(0);
+  const [overs, setOvers] = useState(0);
+
+  const addRuns = (runs) => {
+    setScore(score + runs);
+    setBalls(balls + 1);
+  };
+
+  const addWicket = () => {
+    if (wicket < 10) {
+      setWicket(wicket + 1);
+      setBalls(balls + 1);
+    }
+  };
+
+  useEffect(() => {
+    if (balls === 6) {
+      setOvers(overs + 1);
+      setBalls(0);
+    }
+  }, [balls]);
+
+  return (
+    <div className="container">
+      <h1>🏏 Cricket ScoreBoard</h1>
+
+      <div className="score-text">
+        <p><b>Score:</b> {score}</p>
+        <p><b>Overs:</b> {overs}.{balls}</p>
+        <p><b>Wickets:</b> {wicket}</p>
+      </div>
+
+      <div className="grid">
+        <button onClick={() => addRuns(1)}>1 Run</button>
+        <button onClick={() => addRuns(2)}>2 Runs</button>
+        <button onClick={() => addRuns(3)}>3 Runs</button>
+        <button onClick={() => addRuns(4)}>Four</button>
+        <button onClick={() => addRuns(6)}>Six</button>
+        <button onClick={addWicket}>Wicket</button>
+      </div>
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<CricketScore />);
+</script>
+
+</body>
+</html>
